@@ -124,3 +124,9 @@ If the hero photo changes, regenerate both `hero-bg` files from the new source i
 ## No Stock Photos Added
 
 The brief permitted adding stock photography. This rebuild omits them — the credential card pattern (showing real data about Dr. Rabin) is more brand-specific and credible for a professional clinical services brand than generic office photography. The owner can add images to any section in the future.
+
+---
+
+## Hiatus Banner (Dec 2026)
+
+Every page carries a yellow scrolling notice at the top of `.site-header`, so it stays pinned above the nav. The wording lives in each HTML file (three identical copies per page, for a seamless loop; copies two and three are `aria-hidden`). Styles are under `.hiatus-banner` in `style.css`. It pauses on hover and is shown still and wrapped for visitors whose devices ask to reduce motion. To remove it, delete the `<div class="hiatus-banner">` block from each page and its CSS rules.
