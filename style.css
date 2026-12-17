@@ -339,6 +339,44 @@ a   { color: inherit; text-decoration: none; }
 }
 .nav-cta-link:hover { background: var(--c-brand-bright) !important; color: #fff !important; }
 
+/* Hiatus notice: scrolling yellow banner pinned above the nav (inside .site-header).
+   The text is repeated three times so the loop is seamless and readable from the first
+   moment; the copies are hidden from screen readers. */
+.hiatus-banner {
+  background: #ffd60a;
+  color: var(--c-surface-dark);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(15,28,46,0.15);
+}
+.hiatus-banner-track {
+  display: flex;
+  width: max-content;
+  animation: hiatus-scroll 24s linear infinite;
+}
+.hiatus-banner:hover .hiatus-banner-track { animation-play-state: paused; }
+.hiatus-banner-text {
+  flex: none;
+  padding: 8px var(--sp-xxl) 8px var(--sp-md);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+@keyframes hiatus-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% / 3)); }
+}
+@media (max-width: 767px) {
+  .hiatus-banner-text { font-size: 0.875rem; }
+}
+/* Visitors who ask their device to reduce motion get a still, wrapped notice */
+@media (prefers-reduced-motion: reduce) {
+  .hiatus-banner-track { width: auto; animation: none; justify-content: center; }
+  .hiatus-banner-text { white-space: normal; text-align: center; padding-inline: var(--sp-md); }
+  .hiatus-banner-text[aria-hidden="true"] { display: none; }
+}
+
 /* Hamburger button */
 .nav-hamburger {
   display: none;
